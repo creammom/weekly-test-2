@@ -1,0 +1,367 @@
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+
+/* ===================================
+   1. 전체 기본 설정
+=================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #fffff7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+
+    padding: 20px;
+    width: 100%;
+    max-width: 1400px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+
+/* ===================================
+   2. 상단 영역
+=================================== */
+
+.top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* 제목 */
+.top_txt_box {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* ===================================
+   3. 문제 번호 영역
+=================================== */
+
+.top > .q_numbox {
+    display: flex;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    white-space: nowrap;
+    padding-bottom: 8px;
+}
+
+/* 번호 박스 */
+.top > .q_numbox > .num {
+    font-size: 30px;
+
+    width: 60px;
+    min-width: 60px;
+    height: 60px;
+
+    background-color: #f5edd5;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* 번호 마우스 오버 */
+.top > .q_numbox > .num:hover {
+    background-color: #E8D2A1;
+}
+
+/* 선택된 번호 */
+.top > .q_numbox > .num.active {
+    background-color: #9c6e1e;
+}
+
+/* 입력된 번호 */
+.q_numbox .num.answered {
+    background-color: #dbb84d;
+}
+
+
+/* ===================================
+   4. 질문 영역
+=================================== */
+
+.question_box {
+    padding: 10px 0;
+    width: 100%;
+}
+
+.question_box h1 {
+    font-size: 25px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+#questionText {
+    white-space: pre-line;
+}
+
+
+/* ===================================
+   5. 하단 영역
+=================================== */
+
+.bot {
+    display: flex;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* 하단 박스 공통 */
+.bot > .box {
+    flex: 1;
+    min-width: 0;
+    height: 450px;
+
+    background-color: #ede8da;
+    border-radius: 20px;
+    border: none;
+
+    padding: 20px;
+    font-size: 20px;
+
+    flex-shrink: 1;
+}
+
+
+/* ===================================
+   6. 정답 입력창
+=================================== */
+
+.bot > textarea {
+    resize: none;
+    font-family: inherit;
+    font-size: 20px;
+}
+
+.bot > textarea::placeholder {
+    font-family: inherit;
+}
+
+.bot > textarea:focus {
+    outline: none;
+}
+
+
+/* ===================================
+   7. 정답 박스
+=================================== */
+
+.bot .answer_box {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ===================================
+   8. 버튼 전체 영역
+=================================== */
+
+.bot .answer_box .txt_wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    gap: 8px;
+}
+
+/* 왼쪽 정답 버튼 */
+.answer_btn {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* 오른쪽 이전/다음 버튼 */
+.move_btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+
+/* ===================================
+   9. 버튼 디자인
+=================================== */
+
+.bot .answer_box .txt_box {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #E8D2A1;
+
+    cursor: pointer;
+    user-select: none;
+
+    font-size: 18px;
+    color: black;
+    font-family: inherit;
+
+    white-space: nowrap;
+}
+
+/* 정답보기 / 숨기기 기본 숨김 */
+.bot .answer_box .txt_box.show,
+.bot .answer_box .txt_box.hide {
+    display: none;
+}
+
+/* 활성화된 정답 버튼만 표시 */
+.bot .answer_box .txt_box.show.active,
+.bot .answer_box .txt_box.hide.active {
+    display: block;
+}
+
+/* 이전 / 다음 버튼 */
+.bot .answer_box .txt_box.prev,
+.bot .answer_box .txt_box.next {
+    display: inline-block;
+}
+
+/* 버튼 호버 */
+.bot .answer_box .txt_box:hover {
+    background-color: #dbb84d;
+}
+
+/* 버튼 클릭 */
+.bot .answer_box .txt_box:active {
+    background-color: #dbb84d;
+}
+
+
+/* ===================================
+   10. 정답 내용
+=================================== */
+
+.bot .answer_box_bot {
+    display: none;
+
+    margin-top: 15px;
+
+    line-height: 1.6;
+    white-space: pre-line;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* 정답 표시 */
+.bot .answer_box_bot.active {
+    display: block;
+}
+
+
+/* ===================================
+   11. 모바일 대응
+=================================== */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 15px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .top_txt_box {
+        font-size: 24px;
+    }
+
+    .top > .q_numbox > .num {
+        width: 45px;
+        min-width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .question_box h1 {
+        font-size: 20px;
+    }
+
+    .bot {
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .bot > .box {
+        width: 100%;
+        flex: none;
+        height: 350px;
+    }
+
+}
+
+
+/* ===================================
+   12. 작은 모바일 화면 대응
+=================================== */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .bot > .box {
+        padding: 15px;
+    }
+
+    .bot .answer_box .txt_box {
+        padding: 7px 8px;
+        font-size: 14px;
+    }
+
+    .bot .answer_box .txt_wrap {
+        gap: 4px;
+    }
+
+    .move_btn {
+        gap: 4px;
+    }
+
+}
